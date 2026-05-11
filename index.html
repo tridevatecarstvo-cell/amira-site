@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Гра для військових — GPKra · Грантова пропозиція для Аміри</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700&family=Mulish:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #060e1f;
+  --card: #0b1629;
+  --card2: #0f1e38;
+  --blue: #1a6bbf;
+  --blue-l: #4a9de0;
+  --blue-g: #7ec4f8;
+  --gold: #d4a843;
+  --gold-l: #f0c860;
+  --olive: #5a7a2a;
+  --olive-l: #7aaa3a;
+  --olive-g: #a8d060;
+  --text: #e8f2fc;
+  --muted: #6b8db8;
+  --border: #1a2e4a;
+}
+
+body {
+  background: var(--bg); color: var(--text);
+  font-family: 'Mulish', sans-serif; font-size: 15px;
+  line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 480px; margin: 0 auto; }
+
+.header {
+  background: var(--card); padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+  position: sticky; top: 0; z-index: 10;
+}
+.logo {
+  width: 40px; height: 40px; background: var(--blue);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 700; color: #fff; flex-shrink: 0;
+}
+.brand { font-family: 'Unbounded', sans-serif; font-size: 10px; color: var(--blue-l); letter-spacing: 1.5px; text-transform: uppercase; }
+.brand-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+.grant-hero {
+  background: linear-gradient(160deg, #060e1f 0%, #0d1a0d 50%, #060e1f 100%);
+  border-bottom: 2px solid var(--olive-l);
+  padding: 36px 20px 32px; text-align: center;
+}
+.hero-emoji { font-size: 48px; margin-bottom: 12px; }
+.hero-tag {
+  display: inline-block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); border: 0.5px solid rgba(212,168,67,0.35);
+  padding: 5px 14px; border-radius: 20px; margin-bottom: 16px;
+  font-family: 'Unbounded', sans-serif;
+}
+.hero-title {
+  font-family: 'Unbounded', sans-serif; font-size: 28px; font-weight: 700;
+  line-height: 1.25; margin-bottom: 10px;
+  background: linear-gradient(135deg, #e8f2fc, #a8d060);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-sub { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.hero-sub em { color: var(--olive-g); font-style: normal; font-weight: 600; }
+
+.mission-strip {
+  background: rgba(90,122,42,0.1); border-bottom: 1px solid var(--border);
+  padding: 16px 20px; display: flex; gap: 12px; align-items: flex-start;
+}
+.mission-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--olive-l); flex-shrink: 0; margin-top: 5px; }
+.mission-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.mission-text strong { color: var(--text); }
+
+.section { padding: 24px 20px; border-bottom: 1px solid var(--border); }
+.s-label {
+  font-family: 'Unbounded', sans-serif; font-size: 9px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--olive-l); margin-bottom: 16px;
+}
+
+.game-hero {
+  background: linear-gradient(160deg, #0a1a0a, #0d200d);
+  border: 1px solid var(--olive-l); border-radius: 16px;
+  padding: 22px 20px; margin-bottom: 16px;
+}
+.game-top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.game-logo {
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, #5a7a2a, #3a5a1a);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-family: 'Unbounded', sans-serif; font-size: 9px; font-weight: 700; color: #fff;
+  text-align: center; line-height: 1.4; flex-shrink: 0;
+}
+.game-name { font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.game-sub { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.game-sub span { color: var(--olive-l); }
+.game-desc { font-size: 14px; color: #a8c888; line-height: 1.75; margin-bottom: 18px; }
+
+.phases { display: flex; flex-direction: column; gap: 8px; }
+.phase-row {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: rgba(90,122,42,0.08); border: 0.5px solid rgba(90,122,42,0.2);
+  border-radius: 10px; padding: 12px 14px;
+}
+.phase-num {
+  font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 300;
+  color: var(--olive-l); width: 32px; text-align: center; flex-shrink: 0;
+}
+.phase-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.phase-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.aud-list { display: flex; flex-direction: column; gap: 10px; }
+.aud-card {
+  background: var(--card2); border: 0.5px solid var(--border);
+  border-radius: 12px; padding: 16px; display: flex; gap: 14px;
+}
+.aud-icon { font-size: 22px; flex-shrink: 0; }
+.aud-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.aud-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+.exp-list { display: flex; flex-direction: column; gap: 10px; }
+.exp-card {
+  background: var(--card2); border: 0.5px solid var(--border);
+  border-radius: 12px; padding: 16px; display: flex; gap: 14px;
+}
+.exp-icon { font-size: 22px; flex-shrink: 0; }
+.exp-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.exp-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+.strategy-list { display: flex; flex-direction: column; gap: 10px; }
+.strategy-card {
+  background: var(--card2); border: 0.5px solid var(--border);
+  border-radius: 12px; padding: 16px; display: flex; gap: 14px;
+}
+.str-icon { font-size: 22px; flex-shrink: 0; }
+.str-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.str-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.str-text em { color: var(--blue-g); font-style: normal; font-weight: 600; }
+
+.vision-block {
+  background: linear-gradient(160deg, #0a1a0a, #0d200d);
+  border: 1px solid rgba(90,122,42,0.35);
+  border-radius: 16px; padding: 20px; margin-top: 4px;
+}
+.vision-title { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 700; color: var(--olive-g); margin-bottom: 12px; }
+.vision-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+.vision-item:last-child { margin-bottom: 0; }
+.v-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--olive-l); flex-shrink: 0; margin-top: 7px; }
+.v-text { font-size: 13px; color: #a8c888; line-height: 1.6; }
+.v-text strong { color: var(--text); }
+
+.offer-bg { background: var(--card); padding: 24px 20px; border-bottom: 1px solid var(--border); }
+
+.price-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.price-card {
+  border: 0.5px solid var(--border); border-radius: 14px; padding: 16px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.price-card.old { background: rgba(10,21,37,0.8); opacity: 0.7; }
+.price-card.grant {
+  background: rgba(90,122,42,0.08); border-color: var(--olive-l);
+  flex-direction: column; align-items: flex-start;
+}
+.p-badge {
+  display: inline-block; font-size: 10px; letter-spacing: 1px;
+  padding: 3px 10px; border-radius: 20px; margin-bottom: 6px; font-weight: 700; text-transform: uppercase;
+}
+.p-badge.olive { background: var(--olive); color: #fff; }
+.p-badge.gold { background: rgba(212,168,67,0.15); border: 0.5px solid rgba(212,168,67,0.35); color: var(--gold-l); }
+.p-label { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.p-val { font-family: 'Unbounded', sans-serif; font-size: 28px; font-weight: 700; color: var(--text); }
+.p-val.crossed { text-decoration: line-through; color: #4a5a6a; font-size: 22px; }
+.p-val span { font-size: 14px; color: var(--muted); font-weight: 300; }
+.p-hint { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
+.p-save {
+  display: inline-block; margin-top: 8px;
+  background: rgba(212,168,67,0.12); border: 0.5px solid rgba(212,168,67,0.3);
+  color: var(--gold-l); font-size: 12px; padding: 3px 12px; border-radius: 20px;
+}
+
+.inst-block {
+  background: rgba(212,168,67,0.05); border: 0.5px solid rgba(212,168,67,0.22);
+  border-radius: 12px; padding: 18px; margin-bottom: 16px;
+}
+.inst-title { font-size: 14px; font-weight: 600; color: var(--gold-l); margin-bottom: 12px; }
+.inst-grid { display: flex; flex-direction: column; gap: 6px; }
+.inst-row {
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(212,168,67,0.06); border-radius: 8px; padding: 10px 14px;
+}
+.inst-label { font-size: 13px; color: var(--muted); }
+.inst-val { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 700; color: var(--gold-l); }
+.inst-note { font-size: 12px; color: rgba(212,168,67,0.6); margin-top: 10px; line-height: 1.5; }
+
+.bonus-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.bonus-card {
+  background: rgba(90,122,42,0.06); border: 0.5px solid rgba(90,122,42,0.22);
+  border-radius: 12px; padding: 16px; display: flex; gap: 14px;
+}
+.bonus-icon { font-size: 22px; flex-shrink: 0; }
+.bonus-title { font-size: 14px; font-weight: 600; color: var(--olive-g); margin-bottom: 4px; }
+.bonus-text { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+.cta {
+  background: linear-gradient(160deg, #0a1a0a, #0d200d);
+  border: 1px solid var(--olive-l); border-radius: 16px;
+  padding: 26px 20px; text-align: center;
+}
+.cta-title {
+  font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 700;
+  color: var(--text); margin-bottom: 12px; line-height: 1.4;
+}
+.cta-sub { font-size: 14px; color: var(--muted); line-height: 1.75; margin-bottom: 20px; }
+.cta-sub em { color: var(--olive-g); font-style: normal; font-weight: 700; }
+.timer-wrap {
+  background: rgba(212,168,67,0.07); border: 1px solid rgba(212,168,67,0.3);
+  border-radius: 12px; padding: 14px 24px; display: inline-block; margin-bottom: 14px;
+}
+.timer-val {
+  font-family: 'Unbounded', sans-serif; font-size: 38px; font-weight: 700;
+  color: var(--gold-l); letter-spacing: 4px;
+}
+.timer-lbl { font-size: 10px; color: rgba(212,168,67,0.6); letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+.cta-warn { font-size: 13px; color: rgba(212,168,67,0.75); font-style: italic; line-height: 1.65; }
+
+.footer {
+  padding: 16px 20px; background: var(--card); border-top: 0.5px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-brand { font-family: 'Unbounded', sans-serif; font-size: 9px; color: var(--muted); letter-spacing: 1px; }
+.footer-site { font-size: 12px; color: var(--blue-l); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="logo">GP</div>
+    <div>
+      <div class="brand">GPKra · Game Platform</div>
+      <div class="brand-sub">Авторські трансформаційні ігри</div>
+    </div>
+  </div>
+
+  <div class="grant-hero">
+    <div class="hero-emoji">🎉</div>
+    <div class="hero-tag">Грантова програма GPKra</div>
+    <div class="hero-title">АМІРО,<br>ти отримуєш<br>Частковий Грант!</div>
+    <div class="hero-sub">
+      Твій проект пройшов відбір і отримав фінансову підтримку на розробку авторської гри разом із <em>GPKra · Krasulia</em>
+    </div>
+  </div>
+
+  <div class="mission-strip">
+    <div class="mission-dot"></div>
+    <div class="mission-text">
+      <strong>Психологічний профайлінг + досвід роботи з військовими</strong> — ти маєш унікальну компетенцію, якої немає в жодного іншого автора ігор на ринку.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label">Твій авторський проєкт</div>
+
+    <div class="game-hero">
+      <div class="game-top">
+        <div class="game-logo">Сила<br>всере<br>дині</div>
+        <div>
+          <div class="game-name">Гра саморегуляції для військових</div>
+          <div class="game-sub">Психологічний профайлінг · <span>Від хаосу до опори</span></div>
+        </div>
+      </div>
+      <div class="game-desc">
+        Перша в Україні трансформаційна гра, побудована на психологічному профайлінгу особистості військового. Допомагає знайти внутрішній ресурс, розвинути навички саморегуляції і повернути опору на себе — через безпечний ігровий формат, а не класичну сесію.
+      </div>
+      <div class="phases">
+        <div class="phase-row">
+          <div class="phase-num">1</div>
+          <div>
+            <div class="phase-name">Портрет себе</div>
+            <div class="phase-desc">На основі профайлінгу — побачити свої сильні сторони і ресурси особистості</div>
+          </div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num">2</div>
+          <div>
+            <div class="phase-name">Точка напруги</div>
+            <div class="phase-desc">Знайти де «зривається» саморегуляція — тригери, реакції, поведінкові патерни</div>
+          </div>
+        </div>
+        <div class="phase-row">
+          <div class="phase-num">3</div>
+          <div>
+            <div class="phase-name">Інструменти опори</div>
+            <div class="phase-desc">Конкретні навички і стратегії саморегуляції — персональні, під свій тип особистості</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label">Хто твій клієнт</div>
+    <div class="aud-list">
+      <div class="aud-card">
+        <div class="aud-icon">🪖</div>
+        <div>
+          <div class="aud-title">Військові в реабілітаційних центрах</div>
+          <div class="aud-text">Після бойових дій. Не завжди готові до класичної терапії — але гра знімає захист і дає безпечний вхід до роботи з психологом</div>
+        </div>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon">👩</div>
+        <div>
+          <div class="aud-title">Дружини та партнерки військових</div>
+          <div class="aud-text">Несуть напругу вдома. Чоловік агресивний після повернення, довга розлука, невизначеність — потребують власної точки опори</div>
+        </div>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon">🏥</div>
+        <div>
+          <div class="aud-title">Реабілітаційні центри і штаби</div>
+          <div class="aud-text">B2B-клієнт. Купують твою гру як профілактичний інструмент — ти приходиш і проводиш, або продаєш їм право користуватись</div>
+        </div>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon">🤝</div>
+        <div>
+          <div class="aud-title">Громадські організації підтримки</div>
+          <div class="aud-text">Фонди, волонтерські організації, психологічні служби — шукають структуровані інструменти для групової роботи з ветеранами</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label">Чому саме ти створиш цю гру</div>
+    <div class="exp-list">
+      <div class="exp-card">
+        <div class="exp-icon">🔍</div>
+        <div>
+          <div class="exp-title">Психологічний профайлінг</div>
+          <div class="exp-text">Унікальна методологія — складаєш психологічний портрет людини і будуєш роботу на ньому. Це і є основа твоєї гри: кожен знаходить власний шлях через свій тип</div>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🪖</div>
+        <div>
+          <div class="exp-title">Реальний досвід з військовими</div>
+          <div class="exp-text">Вже працювала у військовій частині. Знаєш їхній запит, мову, опір. Знаєш що працює, а що ні. Це неможливо вигадати — це живий досвід</div>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">💞</div>
+        <div>
+          <div class="exp-title">Досвід із дружинами військових</div>
+          <div class="exp-text">Знаєш болі з обох сторін — і тих, хто воює, і тих, хто чекає. Гра може охопити обидві аудиторії</div>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🎮</div>
+        <div>
+          <div class="exp-title">Знайома з форматом ігор</div>
+          <div class="exp-text">Грала в Dreamway, Лілу та інші ігри. Розумієш формат зсередини — як учасниця. Тепер час стати автором</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="s-label">Стратегія і масштабування</div>
+    <div class="strategy-list">
+      <div class="strategy-card">
+        <div class="str-icon">🎯</div>
+        <div>
+          <div class="str-title">Гра — безкоштовний вхід, платний вихід</div>
+          <div class="str-text">Проводиш гру безкоштовно в центрах — <em>забираєш клієнтів на платні сесії</em>. Не потрібна реклама, не потрібна сторінка. Гра і є твоїм маркетингом</div>
+        </div>
+      </div>
+      <div class="strategy-card">
+        <div class="str-icon">🏢</div>
+        <div>
+          <div class="str-title">B2B — продаж центрам і організаціям</div>
+          <div class="str-text">Реабілітаційні центри, фонди, психологічні служби — <em>купують твою гру як корпоративний інструмент</em>. Один продаж покриває десятки сесій</div>
+        </div>
+      </div>
+      <div class="strategy-card">
+        <div class="str-icon">🌐</div>
+        <div>
+          <div class="str-title">Онлайн — для родин, які роз'єднані</div>
+          <div class="str-text">Дружина в Миколаєві, чоловік на фронті. <em>Онлайн-гра дозволяє охопити їх обох</em> — в будь-якому місці, в будь-який час</div>
+        </div>
+      </div>
+      <div class="strategy-card">
+        <div class="str-icon">📋</div>
+        <div>
+          <div class="str-title">Перша гра цього типу в Україні</div>
+          <div class="str-text">Ніхто ще не поєднав <em>профайлінг + саморегуляцію + ігровий формат</em> для військових. Ти будеш першою — і це твоя головна конкурентна перевага</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vision-block">
+      <div class="vision-title">📍 Твоє бачення через рік</div>
+      <div class="vision-item">
+        <div class="v-dot"></div>
+        <div class="v-text"><strong>Авторська гра для військових</strong> — унікальний інструмент, якого немає в Україні</div>
+      </div>
+      <div class="vision-item">
+        <div class="v-dot"></div>
+        <div class="v-text"><strong>Партнерства з 3-5 реабцентрами</strong> — стабільний потік клієнтів без реклами</div>
+      </div>
+      <div class="vision-item">
+        <div class="v-dot"></div>
+        <div class="v-text"><strong>Онлайн-група для дружин</strong> — регулярні ігри, клуб підтримки, перехід в терапію</div>
+      </div>
+      <div class="vision-item">
+        <div class="v-dot"></div>
+        <div class="v-text"><strong>B2B-продажі</strong> — центри і фонди купують твій інструмент</div>
+      </div>
+      <div class="vision-item">
+        <div class="v-dot"></div>
+        <div class="v-text"><strong>Ти — визнаний експерт</strong> у темі психологічної реабілітації через ігровий формат</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="offer-bg">
+    <div class="s-label">Умови часткового гранту</div>
+
+    <div class="price-list">
+      <div class="price-card old">
+        <div>
+          <div class="p-badge gold">Стандартна ціна</div>
+          <div class="p-label">Розробка авторської гри</div>
+          <div class="p-hint">Повна ринкова вартість</div>
+        </div>
+        <div class="p-val crossed">1500 <span>€</span></div>
+      </div>
+      <div class="price-card grant">
+        <div class="p-badge olive">✦ Твій частковий грант</div>
+        <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;">
+          <div class="p-val">950 <span>€</span></div>
+          <div class="p-save">Економія 550 €</div>
+        </div>
+        <div class="p-hint" style="margin-top:8px;">Спеціальні умови грантової програми GPKra · Тільки для учасниць відбору</div>
+      </div>
+    </div>
+
+    <div class="inst-block">
+      <div class="inst-title">⚡ Оплата частинами — до 10 платежів</div>
+      <div class="inst-grid">
+        <div class="inst-row">
+          <div class="inst-label">Загальна сума</div>
+          <div class="inst-val">950 €</div>
+        </div>
+        <div class="inst-row">
+          <div class="inst-label">Кількість платежів</div>
+          <div class="inst-val">10 міс.</div>
+        </div>
+        <div class="inst-row" style="background:rgba(212,168,67,0.12);border:0.5px solid rgba(212,168,67,0.3);">
+          <div class="inst-label" style="color:var(--gold-l);font-weight:600;">Щомісяця</div>
+          <div class="inst-val" style="font-size:20px;">95 €</div>
+        </div>
+      </div>
+      <div class="inst-note">Зручний графік без стресу. Поки їдеш на перший захід до реабцентру — гра вже в розробці</div>
+    </div>
+
+    <div class="bonus-list">
+      <div class="bonus-card">
+        <div class="bonus-icon">🎁</div>
+        <div>
+          <div class="bonus-title">3 місяці платформи GPKra — безкоштовно</div>
+          <div class="bonus-text">Проводь онлайн-ігри для дружин військових по всій Україні. Без додаткових витрат одразу після розробки</div>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">🤝</div>
+        <div>
+          <div class="bonus-title">1 місяць супроводу виведення на ринок</div>
+          <div class="bonus-text">Стратегія перших партнерств з центрами, вихід на організації, перші клієнти — разом крок за кроком</div>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-icon">🎨</div>
+        <div>
+          <div class="bonus-title">Перевірений дизайнер у команді</div>
+          <div class="bonus-text">Контакти художника, який знає специфіку трансформаційних ігор. Не треба шукати самій</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div class="cta-title">Прийми пропозицію сама — або відмовся і вона перейде іншій учасниці</div>
+      <div class="cta-sub">
+        Ця пропозиція створена персонально для тебе після нашої сесії.<br>
+        <em>АМІРО, твій досвід і твоя місія заслуговують на твій власний інструмент.</em><br>
+        Ти вже йдеш туди — час дати цьому форму.
+      </div>
+      <div class="timer-wrap">
+        <div class="timer-val" id="timer">24:00:00</div>
+        <div class="timer-lbl">залишилось часу</div>
+      </div>
+      <div class="cta-warn">
+        Умови гранту діють 24 години з моменту отримання<br>
+        Після — пропозиція переходить до наступної учасниці
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">GPKra · Game Platform Krasulia</div>
+    <div class="footer-site">gpkra.com</div>
+  </div>
+
+</div>
+
+<script>
+const KEY = 'gpkra_amira_end';
+let end = localStorage.getItem(KEY);
+if (!end) { end = Date.now() + 24*60*60*1000; localStorage.setItem(KEY, end); }
+end = parseInt(end);
+function tick() {
+  const d = Math.max(0, end - Date.now());
+  const h = Math.floor(d/3600000);
+  const m = Math.floor((d%3600000)/60000);
+  const s = Math.floor((d%60000)/1000);
+  const p = n => String(n).padStart(2,'0');
+  const el = document.getElementById('timer');
+  if (el) el.textContent = p(h)+':'+p(m)+':'+p(s);
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
